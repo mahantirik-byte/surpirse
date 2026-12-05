@@ -1,0 +1,143 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle, #422052, #1c102b, #090611);
+  color: white;
+  font-family: Georgia, serif;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  text-align: center;
+}
+
+.intro {
+  max-width: 650px;
+}
+
+.small {
+  color: #dcb5f5;
+  letter-spacing: 5px;
+  font-size: 11px;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 75px);
+  font-weight: normal;
+  line-height: 1.15;
+  margin: 30px 0;
+}
+
+h1 i {
+  color: #e8c2ff;
+}
+
+.message {
+  color: #c8b4d4;
+  font-size: 15px;
+  margin-bottom: 35px;
+}
+
+button {
+  border: none;
+  padding: 15px 28px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #f2d9ff, #c68be9);
+  color: #281431;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px #c78be9;
+}
+
+.reveal {
+  display: none;
+  width: 100%;
+  max-width: 1050px;
+  animation: appear 1s ease;
+}
+
+.reveal.show {
+  display: block;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  color: #e4c1fa;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 18px;
+}
+
+.frame {
+  padding: 9px;
+  border: 1px solid #b987d5;
+  border-radius: 15px;
+  background: #261432;
+  box-shadow: 0 0 45px #9e54c455;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #10091b;
+}
+
+.ending {
+  color: #e5c6f5;
+  font-style: italic;
+  font-size: 19px;
+  margin: 25px 0;
+}
+
+footer {
+  position: fixed;
+  bottom: 12px;
+  color: #8d769e;
+  font-size: 11px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 600px) {
+  .container {
+    padding: 15px;
+  }
+
+  .top {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .ending {
+    font-size: 16px;
+  }
+}
