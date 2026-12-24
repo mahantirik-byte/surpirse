@@ -1,139 +1,126 @@
 
-const intro = document.getElementById("intro");
-const reveal = document.getElementById("reveal");
-const openBtn = document.getElementById("openBtn");
-const replayBtn = document.getElementById("replayBtn");
+const home = document.getElementById("home");
+const night = document.getElementById("night");
 
-const canvas = document.getElementById("painting");
-const ctx = canvas.getContext("2d");
+const openTulip = document.getElementById("openTulip");
+const openHeart = document.getElementById("openHeart");
+const backButton = document.getElementById("backButton");
 
-const photo = new Image();
-photo.src = "assets/bts-oil-painting.jpg";
+const starsContainer = document.getElementById("stars");
+const shootingContainer = document.getElementById("shooting-stars");
+const flowerScene = document.getElementById("flower-scene");
 
-let animation = null;
+// Create a magical starry sky
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement("div");
 
-function startPainting() {
-  if (!photo.complete || !photo.naturalWidth) return;
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 5 + "s";
+  star.style.animationDuration = (2 + Math.random() * 3) + "s";
 
-  if (animation) {
-    cancelAnimationFrame(animation);
-  }
-
-  const width = photo.naturalWidth;
-  const height = photo.naturalHeight;
-
-  canvas.width = width;
-  canvas.height = height;
-
-  const mask = document.createElement("canvas");
-  mask.width = width;
-  mask.height = height;
-
-  const maskCtx = mask.getContext("2d");
-
-  const strokes = [];
-
-  // Create hundreds of brush strokes
-  const columns = 55;
-  const rows = 35;
-
-  for (let y = 0; y < rows; y++) {
-    for (let x = 0; x < columns; x++) {
-      strokes.push({
-        x: (x + Math.random()) * width / columns,
-        y: (y + Math.random()) * height / rows,
-        rx: width / columns * (0.5 + Math.random() * 0.5),
-        ry: height / rows * (0.5 + Math.random() * 0.5),
-        angle: Math.random() * Math.PI
-      });
-    }
-  }
-
-  // Start painting from the centre
-  const cx = width / 2;
-  const cy = height / 2;
-
-  strokes.sort((a, b) => {
-    const da = Math.hypot(a.x - cx, a.y - cy);
-    const db = Math.hypot(b.x - cx, b.y - cy);
-    return da - db;
-  });
-
-  ctx.fillStyle = "#10091b";
-  ctx.fillRect(0, 0, width, height);
-
-  let index = 0;
-  const duration = 14000;
-  const startTime = performance.now();
-
-  function animate(time) {
-    const progress = Math.min(
-      (time - startTime) / duration,
-      1
-    );
-
-    const target = Math.floor(
-      progress * strokes.length
-    );
-
-    // Add new brush strokes to the mask
-    while (index < target) {
-      const s = strokes[index++];
-
-      maskCtx.save();
-      maskCtx.translate(s.x, s.y);
-      maskCtx.rotate(s.angle);
-
-      maskCtx.fillStyle = "white";
-      maskCtx.beginPath();
-      maskCtx.ellipse(
-        0, 0, s.rx, s.ry, 0, 0, Math.PI * 2
-      );
-      maskCtx.fill();
-
-      maskCtx.restore();
-    }
-
-    // Show only the painted parts
-    ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = "#10091b";
-    ctx.fillRect(0, 0, width, height);
-
-    ctx.drawImage(photo, 0, 0, width, height);
-
-    ctx.globalCompositeOperation = "destination-in";
-    ctx.drawImage(mask, 0, 0);
-
-    ctx.globalCompositeOperation = "source-over";
-
-    if (progress < 1) {
-      animation = requestAnimationFrame(animate);
-    } else {
-      ctx.clearRect(0, 0, width, height);
-      ctx.drawImage(photo, 0, 0, width, height);
-      animation = null;
-    }
-  }
-
-  animation = requestAnimationFrame(animate);
+  starsContainer.appendChild(star);
 }
 
-// Open the surprise
-openBtn.addEventListener("click", () => {
-  intro.style.display = "none";
-  reveal.classList.add("show");
+// Create one realistic-style tulip plant
+function createTulip(color, height, delay) {
+  const plant = document.createElement("div");
 
-  if (photo.complete && photo.naturalWidth) {
-    startPainting();
-  }
+  plant.className = `plant ${color} bloom`;
+  plant.style.setProperty("--stem-height", height + "px");
+
+  plant.innerHTML = `
+    <div class="stem"></div>
+
+    <div class="leaf leaf-left"></div>
+    <div class="leaf leaf-right"></div>
+
+    <div class="flower-head">
+      <div class="petal petal-left"></div>
+      <div class="petal petal-center"></div>
+      <div class="petal petal-right"></div>
+    </div>
+  `;
+
+  // Stagger the three flowers
+  plant.querySelector(".stem").style.animationDelay = delay + "s";
+
+  plant.querySelector(".leaf-left").style.animationDelay =
+    (delay + 2.2) + "s";
+
+  plant.querySelector(".leaf-right").style.animationDelay =
+    (delay + 2.8) + "s";
+
+  plant.querySelector(".flower-head").style.animationDelay =
+    (delay + 3.8) + "s";
+
+  plant.querySelectorAll(".petal").forEach(petal => {
+    petal.style.animationDelay = (delay + 5.3) + "s";
+  });
+
+  return plant;
+}
+
+// Build the three-flower garden
+function growGarden() {
+  flowerScene.innerHTML = "";
+
+  flowerScene.appendChild(createTulip("pink", 185, 0));
+  flowerScene.appendChild(createTulip("white", 235, 0.8));
+  flowerScene.appendChild(createTulip("purple", 195, 1.5));
+}
+
+// Open surprise
+function openSurprise() {
+  home.classList.add("hidden");
+  night.classList.remove("hidden");
+
+  growGarden();
+}
+
+// Open with either icon
+openTulip.addEventListener("click", openSurprise);
+openHeart.addEventListener("click", openSurprise);
+
+// Return to welcome screen
+backButton.addEventListener("click", () => {
+  night.classList.add("hidden");
+  home.classList.remove("hidden");
 });
 
-// Replay animation
-replayBtn.addEventListener("click", () => {
-  startPainting();
-});
+// Shooting stars
+function createShootingStar() {
+  if (night.classList.contains("hidden")) return;
 
-// Load image
-photo.addEventListener("error", () => {
-  alert("Image not found! Check the assets folder.");
-});
+  const star = document.createElement("div");
+
+  star.className = "shooting-star";
+  star.style.left = (20 + Math.random() * 75) + "%";
+  star.style.top = (5 + Math.random() * 40) + "%";
+
+  shootingContainer.appendChild(star);
+
+  setTimeout(() => star.remove(), 1400);
+}
+
+// Random shooting stars
+function scheduleShootingStar() {
+  const delay = 4000 + Math.random() * 5000;
+
+  setTimeout(() => {
+    if (!night.classList.contains("hidden")) {
+      createShootingStar();
+
+      if (Math.random() > 0.5) {
+        setTimeout(createShootingStar, 800);
+      }
+    }
+
+    scheduleShootingStar();
+  }, delay);
+}
+
+scheduleShootingStar();
+
+console.log("A magical garden for Sunanda 💜");
