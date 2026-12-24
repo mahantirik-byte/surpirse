@@ -2,35 +2,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Surprise for Sunanda 💜</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Sunanda 💜</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
+  <!-- Welcome screen -->
+  <section id="home" class="screen home-screen">
+    <div class="home-content">
+      <h1>Sunanda</h1>
 
-  <section class="intro" id="intro">
-    <p class="small">A LITTLE SURPRISE FOR YOU</p>
-    <h1>Something<br><i>magical awaits...</i></h1>
-    <p class="message">
-      Some beautiful things deserve to be revealed slowly.
-    </p>
-    <button id="openBtn">Open Your Surprise ♡</button>
-  </section>
+      <div class="choices">
+        <button class="choice" id="openTulip">🌷</button>
+        <button class="choice" id="openHeart">💜</button>
+      </div>
 
-  <section class="reveal" id="reveal">
-    <div class="top">MADE WITH LOVE <span>♡ ✦ ♡</span></div>
-    <div class="frame">
-      <canvas id="painting"></canvas>
+      <p>A little surprise for you ❤️</p>
+      <small>Tap the flower or heart ✨</small>
     </div>
-    <p class="ending">Every little detail, just for you.</p>
-    <button id="replayBtn">Watch Again ↻</button>
   </section>
 
-</div>
+  <!-- Night sky screen -->
+  <section id="night" class="screen night-screen hidden">
+    <div id="stars"></div>
+    <div id="shooting-stars"></div>
 
-<script src="script.js"></script>
+    <button id="backButton" class="back-button">← Back</button>
+
+    <div class="night-content">
+      <h2 class="night-message">Something beautiful is blooming...</h2>
+
+      <div id="flower-scene">
+        <!-- Animated flowers will go here -->
+      </div>
+
+      <p class="bottom-message">
+        Just like you, Sunanda 💜
+      </p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
 </body>
 </html>
